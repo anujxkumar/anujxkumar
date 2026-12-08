@@ -19,13 +19,13 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 #### ☁️ Azure
 | Repo | What's inside |
 |---|---|
-| X1 | Discovery, assessment, landing zone, replication waves, test migration and cutover with Azure Migrate |
-| X2 | Rebuild as new Azure VMs and move the data: Robocopy, AzCopy, shares and permissions, SQL |
-| X3 | VPN Gateway S2S: design, deployment (PowerShell / CLI / Terraform), FortiGate, Palo Alto and SonicWall on-prem configs |
-| X4 | Point-to-site client VPN with Entra ID authentication, MFA, Intune client rollout |
-| X5 | Azure Firewall hub-spoke: policy, rule collections, UDRs, DNS proxy, KQL queries |
-| X6 | FortiGate-VM active-passive HA behind Azure load balancers, Terraform + FortiOS bootstrap |
-| X7 | SonicWall NSv in Azure: deployment, WAN/LAN design, routing, VPN |
+| [**azure-migrate-server-migration**](https://github.com/kumarxanuj/azure-migrate-server-migration) | Discovery, assessment, landing zone, replication waves, test migration and cutover with Azure Migrate |
+| [**azure-vm-rebuild-data-migration**](https://github.com/kumarxanuj/azure-vm-rebuild-data-migration) | Rebuild as new Azure VMs and move the data: Robocopy, AzCopy, shares and permissions, SQL |
+| [**azure-s2s-vpn-gateway**](https://github.com/kumarxanuj/azure-s2s-vpn-gateway) | VPN Gateway S2S: design, deployment (PowerShell / CLI / Terraform), FortiGate, Palo Alto and SonicWall on-prem configs |
+| [**azure-p2s-vpn-entra-id**](https://github.com/kumarxanuj/azure-p2s-vpn-entra-id) | Point-to-site client VPN with Entra ID authentication, MFA, Intune client rollout |
+| [**azure-firewall-hub-spoke**](https://github.com/kumarxanuj/azure-firewall-hub-spoke) | Azure Firewall hub-spoke: policy, rule collections, UDRs, DNS proxy, KQL queries |
+| [**azure-fortigate-nva-ha**](https://github.com/kumarxanuj/azure-fortigate-nva-ha) | FortiGate-VM active-passive HA behind Azure load balancers, Terraform + FortiOS bootstrap |
+| [**azure-sonicwall-nsv-nva**](https://github.com/kumarxanuj/azure-sonicwall-nsv-nva) | SonicWall NSv in Azure: deployment, WAN/LAN design, routing, VPN |
 
 #### 🔐 Network & firewalls
 | Repo | What's inside |
