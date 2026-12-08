@@ -4,27 +4,67 @@
 
 I design, build and migrate infrastructure for small and mid-size businesses. Over 13 years I've moved from helpdesk to leading professional-services projects end to end: discovery, scoping, design, build, cutover and handover.
 
-- 🔐 **Network & security:** Palo Alto, FortiGate, site-to-site IPsec (including AWS with BGP), SSL/GlobalProtect VPN with Entra ID SAML, Aruba CX, Meraki
-- ☁️ **Microsoft cloud:** M365 tenant-to-tenant migrations, tenant consolidation, multitenant organizations, hybrid Exchange decommission, Entra ID, Conditional Access
-- 💻 **Endpoint & identity:** Intune (MDM/MAM), JumpCloud, Google Workspace directory sync, Power Platform governance
+- ☁️ **Azure infrastructure:** on-prem → Azure migration (Azure Migrate, or new VMs + data moves), hub-spoke networking, VPN Gateway site-to-site tunnels, point-to-site client VPN with Entra ID, Azure Firewall, and third-party NVA firewalls in Azure (FortiGate HA, SonicWall NSv). Built with PowerShell (Az), Azure CLI and Terraform
+- 🔐 **Network & security:** Palo Alto, FortiGate, SonicWall, site-to-site IPsec (including AWS with BGP), GlobalProtect / SSL VPN with Entra ID SAML, Aruba CX, Meraki
+- 📧 **Microsoft 365:** tenant-to-tenant migrations, tenant consolidation and multitenant organizations, hybrid Exchange decommission, mail migrations, Entra ID, Conditional Access
+- 💻 **Endpoint & identity:** Intune (MDM/MAM), JumpCloud, Google Workspace directory sync
 - 🖥️ **Windows Server & AD:** domain migrations, in-place upgrades, Group Policy, Folder Redirection, Hyper-V and VMware
 
 ---
 
-### 📂 Repositories
+### 📂 Guidebooks
 
+Each repo is a standalone guide: **review → planning → step-by-step build → validation → rollback → findings → lessons learned → handover**, plus the scripts and templates used.
+
+#### ☁️ Azure
 | Repo | What's inside |
 |---|---|
-| [network-firewall-playbooks](https://github.com/kumarxanuj/network-firewall-playbooks) | Multi-site firewall builds, S2S VPN design (Palo Alto ↔ FortiGate ↔ AWS), SSL VPN, troubleshooting findings, CLI cheat sheets |
-| [m365-migration-playbooks](https://github.com/kumarxanuj/m365-migration-playbooks) | Tenant-to-tenant migration runbooks, tenant consolidation with MTO, hybrid Exchange decommission, IMAP mail migrations |
-| [endpoint-identity-playbooks](https://github.com/kumarxanuj/endpoint-identity-playbooks) | Intune MAM for iOS, JumpCloud MDM rollout with OMA-URI policies, Power Platform governance without the CoE Starter Kit |
-| [windows-server-ad-playbooks](https://github.com/kumarxanuj/windows-server-ad-playbooks) | Single-label AD domain migration, Folder Redirection re-ownership, Windows Server in-place upgrade troubleshooting |
+| X1 | Discovery, assessment, landing zone, replication waves, test migration and cutover with Azure Migrate |
+| X2 | Rebuild as new Azure VMs and move the data: Robocopy, AzCopy, shares and permissions, SQL |
+| X3 | VPN Gateway S2S: design, deployment (PowerShell / CLI / Terraform), FortiGate, Palo Alto and SonicWall on-prem configs |
+| X4 | Point-to-site client VPN with Entra ID authentication, MFA, Intune client rollout |
+| X5 | Azure Firewall hub-spoke: policy, rule collections, UDRs, DNS proxy, KQL queries |
+| X6 | FortiGate-VM active-passive HA behind Azure load balancers, Terraform + FortiOS bootstrap |
+| X7 | SonicWall NSv in Azure: deployment, WAN/LAN design, routing, VPN |
 
-> Everything here is written from real projects and **sanitized**: client names, people, domains, public IPs and keys are replaced with placeholders (`contoso.com`, `SITE-A`, RFC 5737 documentation ranges).
+#### 🔐 Network & firewalls
+| Repo | What's inside |
+|---|---|
+| [**paloalto-fortigate-aws-s2s-vpn**](https://github.com/kumarxanuj/paloalto-fortigate-aws-s2s-vpn) | Multi-site IPsec mesh: Palo Alto HQ, FortiGate branches and AWS with BGP |
+| [**paloalto-globalprotect-saml-entra**](https://github.com/kumarxanuj/paloalto-globalprotect-saml-entra) | GlobalProtect with Entra ID SAML: setup, certificate renewal, client troubleshooting |
+| [**fortigate-ssl-vpn-remote-access**](https://github.com/kumarxanuj/fortigate-ssl-vpn-remote-access) | FortiGate SSL VPN hardening and migration to IPsec IKEv2 dial-up |
+| [**branch-firewall-remote-prestaging**](https://github.com/kumarxanuj/branch-firewall-remote-prestaging) | Pre-staging a branch firewall at a non-technical helper's location before shipping |
+| [**paloalto-new-site-build-meraki**](https://github.com/kumarxanuj/paloalto-new-site-build-meraki) | New site on Palo Alto + Meraki switch stack and APs |
+| [**fortigate-aruba-temp-vlan-case-study**](https://github.com/kumarxanuj/fortigate-aruba-temp-vlan-case-study) | Case study: temporary VLAN to bring a stale-IP PC online without touching it |
+
+#### 📧 Microsoft 365 & Exchange
+| Repo | What's inside |
+|---|---|
+| [**m365-tenant-to-tenant-migration-bittitan**](https://github.com/kumarxanuj/m365-tenant-to-tenant-migration-bittitan) | Tenant-to-tenant with BitTitan MigrationWiz: app registrations, passes, domain cutover, user comms |
+| [**m365-tenant-consolidation-mto**](https://github.com/kumarxanuj/m365-tenant-consolidation-mto) | Consolidating tenants and using a multitenant organization for the one that must stay separate |
+| [**exchange-hybrid-decommission**](https://github.com/kumarxanuj/exchange-hybrid-decommission) | Removing the last on-prem Exchange server: cloud-managed attributes, SMTP relay, operations after |
+| [**isp-mail-to-hosted-migration**](https://github.com/kumarxanuj/isp-mail-to-hosted-migration) | Small-office move from ISP mailboxes to hosted mail: IMAP/PST import, DNS, per-user checklist |
+
+#### 💻 Endpoint & identity
+| Repo | What's inside |
+|---|---|
+| [**intune-mam-ios**](https://github.com/kumarxanuj/intune-mam-ios) | Intune app protection for iPhone/iPad with Conditional Access, Graph reporting |
+| [**jumpcloud-mdm-google-workspace**](https://github.com/kumarxanuj/jumpcloud-mdm-google-workspace) | JumpCloud MDM for Windows + Mac with Google Workspace as the identity source |
+
+#### 🖥️ Windows Server & Active Directory
+| Repo | What's inside |
+|---|---|
+| [**ad-single-label-domain-migration**](https://github.com/kumarxanuj/ad-single-label-domain-migration) | Moving off a single-label AD domain: new forest, ADMT, Folder Redirection, servers |
+| [**windows-server-inplace-upgrade-2025**](https://github.com/kumarxanuj/windows-server-inplace-upgrade-2025) | In-place upgrade to Windows Server 2025: readiness, baselines, DCs, `0xC1900215` fix |
+
+*Power Platform governance guides are being split into their own repos and will be added soon.*
+
+> Everything here is written from real projects or built from vendor documentation, and **sanitized**: client names, people, domains, public IPs and keys are replaced with placeholders (`contoso.com`, `SITE-A`, RFC 5737 documentation ranges). Azure "common pitfalls" sections come from documentation, not from a specific client.
 
 ---
 
 ### 🧭 How I work
 1. **Verify before committing.** Read the running config and confirm both sides of a tunnel before anything goes live.
-2. **Pilot first.** Report-only policies, 5+5 POC devices and single-user rollbacks come before broad rollout.
-3. **Document so the next engineer doesn't need me.** Every build ends with a handover document.
+2. **Pilot first.** Report-only policies, small POC groups and single-user rollbacks come before broad rollout.
+3. **Infrastructure as code where it helps.** Azure builds come with PowerShell, CLI and Terraform so they can be repeated.
+4. **Document so the next engineer doesn't need me.** Every build ends with a handover document.
