@@ -66,16 +66,21 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 #### ⚡ Power Platform
 | Repo | What's inside |
 |---|---|
+| [**power-platform-governance-toolkit**](https://github.com/kumarxanuj/power-platform-governance-toolkit) | Replace the CoE Starter Kit with read-only PowerShell: inventory, DLP impact checks, orphaned/inactive resources, HTTP endpoint discovery, dashboard |
+| [**power-platform-management-app**](https://github.com/kumarxanuj/power-platform-management-app) | WPF admin GUI (IntuneManagement-style) for inventory, flows with HTTP calls and DLP impact, run from a workstation |
+| [**power-automate-http-connector-dlp-scan**](https://github.com/kumarxanuj/power-automate-http-connector-dlp-scan) | Find flows using built-in HTTP actions and HTTP request triggers (hidden from admin center inventory) before tightening DLP |
+| [**power-platform-alm-azure-devops**](https://github.com/kumarxanuj/power-platform-alm-azure-devops) | One solution per project through Azure DevOps: capture, build, deploy, Prod approvals, env variables and connections set automatically |
 | [**power-platform-upload-malware-scanning**](https://github.com/kumarxanuj/power-platform-upload-malware-scanning) | Scan Power Apps / Power Pages uploads with Defender for Storage before they reach Dataverse: ARM, Logic App, flows, Power Fx, JS |
+| [**dataverse-file-column-malware-scanning**](https://github.com/kumarxanuj/dataverse-file-column-malware-scanning) | Scan files already in Dataverse file columns: Dataverse webhook, Defender for Storage, Event Grid and one Logic App, audit table |
+| [**power-pages-malware-scan-staging-router**](https://github.com/kumarxanuj/power-pages-malware-scan-staging-router) | Staging-table design for Power Pages uploads: one Logic App router, per-table routing config, clean files promoted, infected ones quarantined |
 | [**power-pages-external-id-provisioning**](https://github.com/kumarxanuj/power-pages-external-id-provisioning) | Invite-only Power Pages with Entra External ID: sign-up off, Graph provisioning flow, record-level access |
+| [**entra-external-id-inactive-account-review**](https://github.com/kumarxanuj/entra-external-id-inactive-account-review) | Weekly inactive-account review for External ID: Function App with Easy Auth, approver app role, Logic Apps, audit trail, no new secrets |
 | [**power-platform-cmk-enterprise-policy**](https://github.com/kumarxanuj/power-platform-cmk-enterprise-policy) | Customer-managed keys with an enterprise policy, and how to investigate long-running or failed operations |
 
 #### 🛡️ Security & compliance
 | Repo | What's inside |
 |---|---|
 | [**purview-ephi-dlp-sentinel**](https://github.com/kumarxanuj/purview-ephi-dlp-sentinel) | Tracking ePHI with Purview DLP (simulation first) and sign-in alerting in Sentinel, with KQL and HIPAA/NIST mapping |
-
-*More Power Platform guides (governance, solutions, ALM) are on the way.*
 
 > Everything here is written from real projects or built from vendor documentation, and **sanitized**: client names, people, domains, public IPs and keys are replaced with placeholders (`contoso.com`, `SITE-A`, RFC 5737 documentation ranges). Azure "common pitfalls" sections come from documentation, not from a specific client.
 
