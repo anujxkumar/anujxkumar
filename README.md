@@ -1,22 +1,25 @@
 # Hi, I'm Anuj 👋
 
-**Solution Architect · Infrastructure, Cloud & Security**
+**Solution Architect · Azure, Infrastructure, Endpoint & Security**
 
-I design, build and migrate infrastructure for small and mid-size businesses. Over 13 years I've moved from helpdesk to leading professional-services projects end to end: discovery, scoping, design, build, cutover and handover.
+I design, build and migrate infrastructure, from small offices to enterprise estates. Over 13 years I've moved from helpdesk to leading professional-services projects end to end: discovery, scoping and SOWs, design, build, cutover and documentation. I work at a managed service provider, so most of my projects run across many client tenants at once.
 
-- ☁️ **Azure infrastructure:** on-prem → Azure migration (Azure Migrate, or new VMs + data moves), hub-spoke networking, VPN Gateway site-to-site tunnels, point-to-site client VPN with Entra ID, Azure Firewall, and third-party NVA firewalls in Azure (FortiGate HA, SonicWall NSv). Built with PowerShell (Az), Azure CLI and Terraform
+- ☁️ **Azure infrastructure:** on-prem → Azure migrations (Azure Migrate, or new VMs + data moves), hub-and-spoke networking with Azure Firewall Premium (TLS inspection, IDPS), multi-region Private Endpoints and Private DNS, VPN Gateway site-to-site tunnels, point-to-site client VPN with Entra ID, and third-party NVA firewalls in Azure (FortiGate HA, SonicWall NSv). Built with PowerShell (Az), Azure CLI and Terraform
+- 🖥️ **Azure Virtual Desktop & virtualization:** AVD pooled and personal host pools, golden-image management, sizing and scoping; Hyper-V / SCVMM 2022, VMware ESXi 7, Nutanix Prism, P2V / V2V migrations
+- 💾 **Storage, backup & data migration:** ~222 TB moved to the Azure Archive tier, Azure Backup retention design (daily / weekly / monthly / yearly), AzCopy with Entra ID auth over Private Endpoints, storage RBAC and firewall troubleshooting
+- 💻 **Endpoint management:** Configuration Manager (SCCM/MECM) → Intune at enterprise scale, co-management workload moves, Hybrid Autopilot, Win32 app packaging (100+ apps), GPO → Intune settings (500+ GPOs assessed), Intune MAM, JumpCloud MDM
+- 📧 **Microsoft 365:** tenant-to-tenant migrations with BitTitan MigrationWiz (mail, OneDrive, SharePoint, Teams), tenant consolidation and multitenant organizations, hybrid Exchange decommission, PST and IMAP mail migrations, Entra ID, Conditional Access
+- 🛡️ **Security & compliance:** Microsoft Purview DLP for ePHI, data classification, Compliance Manager (HIPAA / HITRUST, NIST SP 800-53 and 800-171, GDPR, FERPA), Microsoft Sentinel, Defender
 - 🔐 **Network & security:** Palo Alto, FortiGate, SonicWall, site-to-site IPsec (including AWS with BGP), GlobalProtect / SSL VPN with Entra ID SAML, Aruba CX, Meraki
-- ⚡ **Power Platform:** Power Apps, Power Pages with Entra External ID, Power Automate, Dataverse security, customer-managed keys
-- 🛡️ **Security & compliance:** Microsoft Purview (DLP, classification, Compliance Manager), Microsoft Sentinel, Defender, HIPAA / NIST mapping
-- 📧 **Microsoft 365:** tenant-to-tenant migrations, tenant consolidation and multitenant organizations, hybrid Exchange decommission, mail migrations, Entra ID, Conditional Access
-- 💻 **Endpoint & identity:** Intune (MDM/MAM), Configuration Manager (SCCM/MECM) to Intune, Autopilot, JumpCloud, Google Workspace directory sync
-- 🖥️ **Windows Server & AD:** domain migrations, in-place upgrades, Group Policy, Folder Redirection, Hyper-V / SCVMM, VMware, Nutanix, Azure Virtual Desktop
+- ⚡ **Power Platform:** governance without the CoE Starter Kit, DLP, ALM with Azure DevOps, Power Pages with Entra External ID, malware scanning for uploads, customer-managed keys
+- 🗂️ **Windows Server & AD:** domain migrations, account-lockout troubleshooting, in-place upgrades, Group Policy, Folder Redirection
+- 🛠️ **MSP operations:** ConnectWise Automate and Manage, Datto RMM, N-able, LogicMonitor, Acronis Cyber Protect Cloud, PowerShell automation
 
 ---
 
 ### 📂 Guidebooks
 
-Each repo is a standalone guide: **review → planning → step-by-step build → validation → rollback → findings → lessons learned → handover**, plus the scripts and templates used.
+Each repo is a standalone guide: **review → planning → step-by-step build → validation → rollback → findings → lessons learned → references**, plus the scripts and templates used.
 
 #### ☁️ Azure
 | Repo | What's inside |
@@ -83,11 +86,3 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**purview-ephi-dlp-sentinel**](https://github.com/kumarxanuj/purview-ephi-dlp-sentinel) | Tracking ePHI with Purview DLP (simulation first) and sign-in alerting in Sentinel, with KQL and HIPAA/NIST mapping |
 
 > Everything here is written from real projects or built from vendor documentation, and **sanitized**: client names, people, domains, public IPs and keys are replaced with placeholders (`contoso.com`, `SITE-A`, RFC 5737 documentation ranges). Azure "common pitfalls" sections come from documentation, not from a specific client.
-
----
-
-### 🧭 How I work
-1. **Verify before committing.** Read the running config and confirm both sides of a tunnel before anything goes live.
-2. **Pilot first.** Report-only policies, small POC groups and single-user rollbacks come before broad rollout.
-3. **Infrastructure as code where it helps.** Azure builds come with PowerShell, CLI and Terraform so they can be repeated.
-4. **Document so the next engineer doesn't need me.** Every build ends with a handover document.
