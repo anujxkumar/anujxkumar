@@ -6,9 +6,11 @@ I design, build and migrate infrastructure for small and mid-size businesses. Ov
 
 - ☁️ **Azure infrastructure:** on-prem → Azure migration (Azure Migrate, or new VMs + data moves), hub-spoke networking, VPN Gateway site-to-site tunnels, point-to-site client VPN with Entra ID, Azure Firewall, and third-party NVA firewalls in Azure (FortiGate HA, SonicWall NSv). Built with PowerShell (Az), Azure CLI and Terraform
 - 🔐 **Network & security:** Palo Alto, FortiGate, SonicWall, site-to-site IPsec (including AWS with BGP), GlobalProtect / SSL VPN with Entra ID SAML, Aruba CX, Meraki
+- ⚡ **Power Platform:** Power Apps, Power Pages with Entra External ID, Power Automate, Dataverse security, customer-managed keys
+- 🛡️ **Security & compliance:** Microsoft Purview (DLP, classification, Compliance Manager), Microsoft Sentinel, Defender, HIPAA / NIST mapping
 - 📧 **Microsoft 365:** tenant-to-tenant migrations, tenant consolidation and multitenant organizations, hybrid Exchange decommission, mail migrations, Entra ID, Conditional Access
-- 💻 **Endpoint & identity:** Intune (MDM/MAM), JumpCloud, Google Workspace directory sync
-- 🖥️ **Windows Server & AD:** domain migrations, in-place upgrades, Group Policy, Folder Redirection, Hyper-V and VMware
+- 💻 **Endpoint & identity:** Intune (MDM/MAM), Configuration Manager (SCCM/MECM) to Intune, Autopilot, JumpCloud, Google Workspace directory sync
+- 🖥️ **Windows Server & AD:** domain migrations, in-place upgrades, Group Policy, Folder Redirection, Hyper-V / SCVMM, VMware, Nutanix, Azure Virtual Desktop
 
 ---
 
@@ -26,6 +28,7 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**azure-firewall-hub-spoke**](https://github.com/kumarxanuj/azure-firewall-hub-spoke) | Azure Firewall hub-spoke: policy, rule collections, UDRs, DNS proxy, KQL queries |
 | [**azure-fortigate-nva-ha**](https://github.com/kumarxanuj/azure-fortigate-nva-ha) | FortiGate-VM active-passive HA behind Azure load balancers, Terraform + FortiOS bootstrap |
 | [**azure-sonicwall-nsv-nva**](https://github.com/kumarxanuj/azure-sonicwall-nsv-nva) | SonicWall NSv in Azure: deployment, WAN/LAN design, routing, VPN |
+| [**azure-archive-storage-migration**](https://github.com/kumarxanuj/azure-archive-storage-migration) | Hundreds of TB to Blob Archive over private endpoints: AzCopy auth fixes, cross-region private DNS, retention |
 
 #### 🔐 Network & firewalls
 | Repo | What's inside |
@@ -36,6 +39,7 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**branch-firewall-remote-prestaging**](https://github.com/kumarxanuj/branch-firewall-remote-prestaging) | Pre-staging a branch firewall at a non-technical helper's location before shipping |
 | [**paloalto-new-site-build-meraki**](https://github.com/kumarxanuj/paloalto-new-site-build-meraki) | New site on Palo Alto + Meraki switch stack and APs |
 | [**fortigate-aruba-temp-vlan-case-study**](https://github.com/kumarxanuj/fortigate-aruba-temp-vlan-case-study) | Case study: temporary VLAN to bring a stale-IP PC online without touching it |
+| [**ipsec-vpn-troubleshooting-playbook**](https://github.com/kumarxanuj/ipsec-vpn-troubleshooting-playbook) | IPsec troubleshooting by log message, with a "no shared key found" case study and per-vendor commands |
 
 #### 📧 Microsoft 365 & Exchange
 | Repo | What's inside |
@@ -50,14 +54,28 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 |---|---|
 | [**intune-mam-ios**](https://github.com/kumarxanuj/intune-mam-ios) | Intune app protection for iPhone/iPad with Conditional Access, Graph reporting |
 | [**jumpcloud-mdm-google-workspace**](https://github.com/kumarxanuj/jumpcloud-mdm-google-workspace) | JumpCloud MDM for Windows + Mac with Google Workspace as the identity source |
+| [**sccm-to-intune-migration**](https://github.com/kumarxanuj/sccm-to-intune-migration) | Co-management workloads, Hybrid Autopilot profile issues, Win32/GPO migration, task-sequence and content fixes, SCCM exit |
 
 #### 🖥️ Windows Server & Active Directory
 | Repo | What's inside |
 |---|---|
 | [**ad-single-label-domain-migration**](https://github.com/kumarxanuj/ad-single-label-domain-migration) | Moving off a single-label AD domain: new forest, ADMT, Folder Redirection, servers |
 | [**windows-server-inplace-upgrade-2025**](https://github.com/kumarxanuj/windows-server-inplace-upgrade-2025) | In-place upgrade to Windows Server 2025: readiness, baselines, DCs, `0xC1900215` fix |
+| [**windows-printer-cleanup-remote**](https://github.com/kumarxanuj/windows-printer-cleanup-remote) | Remove stale printer mappings for every user profile on remote PCs, with inventory, backup and -WhatIf |
 
-*Power Platform governance guides are being split into their own repos and will be added soon.*
+#### ⚡ Power Platform
+| Repo | What's inside |
+|---|---|
+| [**power-platform-upload-malware-scanning**](https://github.com/kumarxanuj/power-platform-upload-malware-scanning) | Scan Power Apps / Power Pages uploads with Defender for Storage before they reach Dataverse: ARM, Logic App, flows, Power Fx, JS |
+| [**power-pages-external-id-provisioning**](https://github.com/kumarxanuj/power-pages-external-id-provisioning) | Invite-only Power Pages with Entra External ID: sign-up off, Graph provisioning flow, record-level access |
+| [**power-platform-cmk-enterprise-policy**](https://github.com/kumarxanuj/power-platform-cmk-enterprise-policy) | Customer-managed keys with an enterprise policy, and how to investigate long-running or failed operations |
+
+#### 🛡️ Security & compliance
+| Repo | What's inside |
+|---|---|
+| [**purview-ephi-dlp-sentinel**](https://github.com/kumarxanuj/purview-ephi-dlp-sentinel) | Tracking ePHI with Purview DLP (simulation first) and sign-in alerting in Sentinel, with KQL and HIPAA/NIST mapping |
+
+*More Power Platform guides (governance, solutions, ALM) are on the way.*
 
 > Everything here is written from real projects or built from vendor documentation, and **sanitized**: client names, people, domains, public IPs and keys are replaced with placeholders (`contoso.com`, `SITE-A`, RFC 5737 documentation ranges). Azure "common pitfalls" sections come from documentation, not from a specific client.
 
