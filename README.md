@@ -32,6 +32,8 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**azure-fortigate-nva-ha**](https://github.com/anujxkumar/azure-fortigate-nva-ha) | FortiGate-VM active-passive HA behind Azure load balancers, Terraform + FortiOS bootstrap |
 | [**azure-sonicwall-nsv-nva**](https://github.com/anujxkumar/azure-sonicwall-nsv-nva) | SonicWall NSv in Azure: deployment, WAN/LAN design, routing, VPN |
 | [**azure-archive-storage-migration**](https://github.com/anujxkumar/azure-archive-storage-migration) | Hundreds of TB to Blob Archive over private endpoints: AzCopy auth fixes, cross-region private DNS, retention |
+| [**avd-win11-rebuild-fslogix**](https://github.com/anujxkumar/avd-win11-rebuild-fslogix) | Windows 10 → 11 multi-session AVD rebuild: FSLogix profile settings and health checks, Folder Redirection → OneDrive KFM, golden-image patching, UAT plan |
+| [**azure-regulatory-compliance-remediation**](https://github.com/anujxkumar/azure-regulatory-compliance-remediation) | Work down Azure Policy regulatory compliance (HIPAA/HITRUST, NIST 800-171, CMMC): diagnostic settings, activity log export, CMK, private endpoints, exemptions |
 
 #### 🔐 Network & firewalls
 | Repo | What's inside |
@@ -43,6 +45,8 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**paloalto-new-site-build-meraki**](https://github.com/anujxkumar/paloalto-new-site-build-meraki) | New site on Palo Alto + Meraki switch stack and APs |
 | [**fortigate-aruba-temp-vlan-case-study**](https://github.com/anujxkumar/fortigate-aruba-temp-vlan-case-study) | Case study: temporary VLAN to bring a stale-IP PC online without touching it |
 | [**ipsec-vpn-troubleshooting-playbook**](https://github.com/anujxkumar/ipsec-vpn-troubleshooting-playbook) | IPsec troubleshooting by log message, with a "no shared key found" case study and per-vendor commands |
+| [**sonicwall-to-meraki-mx-migration**](https://github.com/anujxkumar/sonicwall-to-meraki-mx-migration) | SonicWall to Meraki MX cutover: export parsing, object and rule mapping, uplinks and core switches, cutover checklist |
+| [**entra-private-access-vpn-replacement**](https://github.com/anujxkumar/entra-private-access-vpn-replacement) | Retire an SSL VPN with Entra Private Access (Global Secure Access): app segments, private DNS, drive mapping, Intune packaging |
 
 #### 📧 Microsoft 365 & Exchange
 | Repo | What's inside |
@@ -51,6 +55,7 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**m365-tenant-consolidation-mto**](https://github.com/anujxkumar/m365-tenant-consolidation-mto) | Consolidating tenants and using a multitenant organization for the one that must stay separate |
 | [**exchange-hybrid-decommission**](https://github.com/anujxkumar/exchange-hybrid-decommission) | Removing the last on-prem Exchange server: cloud-managed attributes, SMTP relay, operations after |
 | [**isp-mail-to-hosted-migration**](https://github.com/anujxkumar/isp-mail-to-hosted-migration) | Small-office move from ISP mailboxes to hosted mail: IMAP/PST import, DNS, per-user checklist |
+| [**m365-backup-to-azure-storage-automation**](https://github.com/anujxkumar/m365-backup-to-azure-storage-automation) | Scheduled export of mailboxes and SharePoint to Azure Blob with Automation runbooks (GCC): app registration, Hybrid Worker, lifecycle, restores |
 
 #### 💻 Endpoint & identity
 | Repo | What's inside |
@@ -58,6 +63,8 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**intune-mam-ios**](https://github.com/anujxkumar/intune-mam-ios) | Intune app protection for iPhone/iPad with Conditional Access, Graph reporting |
 | [**jumpcloud-mdm-google-workspace**](https://github.com/anujxkumar/jumpcloud-mdm-google-workspace) | JumpCloud MDM for Windows + Mac with Google Workspace as the identity source |
 | [**sccm-to-intune-migration**](https://github.com/anujxkumar/sccm-to-intune-migration) | Co-management workloads, Hybrid Autopilot profile issues, Win32/GPO migration, task-sequence and content fixes, SCCM exit |
+| [**autopilot-hash-and-hybrid-join-recovery**](https://github.com/anujxkumar/autopilot-hash-and-hybrid-join-recovery) | Collect and import Autopilot hashes at scale, readiness checks, and a fallback path when hybrid join stalls |
+| [**hybrid-identity-sync-fixes**](https://github.com/anujxkumar/hybrid-identity-sync-fixes) | Entra Connect hard/soft match, UPN suffix fixes, duplicate-attribute conflicts, restored cloud-only users, AD replication health |
 
 #### 🖥️ Windows Server & Active Directory
 | Repo | What's inside |
@@ -65,6 +72,7 @@ Each repo is a standalone guide: **review → planning → step-by-step build �
 | [**ad-single-label-domain-migration**](https://github.com/anujxkumar/ad-single-label-domain-migration) | Moving off a single-label AD domain: new forest, ADMT, Folder Redirection, servers |
 | [**windows-server-inplace-upgrade-2025**](https://github.com/anujxkumar/windows-server-inplace-upgrade-2025) | In-place upgrade to Windows Server 2025: readiness, baselines, DCs, `0xC1900215` fix |
 | [**windows-printer-cleanup-remote**](https://github.com/anujxkumar/windows-printer-cleanup-remote) | Remove stale printer mappings for every user profile on remote PCs, with inventory, backup and -WhatIf |
+| [**sql-transactional-replication-cross-domain**](https://github.com/anujxkumar/sql-transactional-replication-cross-domain) | SQL Server transactional replication between untrusted domains: distributor, publication, subscription, monitoring, plus a migration checklist |
 
 #### ⚡ Power Platform
 | Repo | What's inside |
