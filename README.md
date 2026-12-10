@@ -2,6 +2,8 @@
 
 **Solution Architect · Azure, Infrastructure, Endpoint & Security**
 
+> **Try my projects hands-on: [anujxkumar.github.io](https://anujxkumar.github.io)**. Six interactive simulations (tenant-to-tenant mailbox migration, Azure hub-and-spoke, Hyper-V to Azure, SonicWall to Meraki MX, Autopilot and Intune, AVD Windows 11 rebuild) plus three troubleshooting challenges. Each guidebook repo below links to its own diagram and, where one exists, its simulation.
+
 I design, build and migrate infrastructure, from small offices to enterprise estates. Over 13 years I've moved from helpdesk to leading professional-services projects end to end: discovery, scoping and SOWs, design, build, cutover and documentation. I work at a managed service provider, so most of my projects run across many client tenants at once.
 
 - ☁️ **Azure infrastructure:** on-prem → Azure migrations (Azure Migrate, or new VMs + data moves), hub-and-spoke networking with Azure Firewall Premium (TLS inspection, IDPS), multi-region Private Endpoints and Private DNS, VPN Gateway site-to-site tunnels, point-to-site client VPN with Entra ID, and third-party NVA firewalls in Azure (FortiGate HA, SonicWall NSv). Built with PowerShell (Az), Azure CLI and Terraform
