@@ -44,7 +44,7 @@ I've spent 13 years doing IT work, from fixing laptops on a helpdesk to leading 
 | [**entra-private-access-vpn-replacement**](https://github.com/anujxkumar/entra-private-access-vpn-replacement) | Retire the old VPN: open file shares from anywhere without it |
 | [**fortigate-ssl-vpn-remote-access**](https://github.com/anujxkumar/fortigate-ssl-vpn-remote-access) | Set up remote access on an office FortiGate |
 | [**paloalto-globalprotect-saml-entra**](https://github.com/anujxkumar/paloalto-globalprotect-saml-entra) | Understand and fix a Palo Alto remote-access VPN |
-| [**ipsec-vpn-troubleshooting-playbook**](https://github.com/anujxkumar/ipsec-vpn-troubleshooting-playbook) | Work out why a site-to-site tunnel is down · [▶ try it](https://anujxkumar.github.io/challenge-network.html) |
+| [**ipsec-vpn-troubleshooting-playbook**](https://github.com/anujxkumar/ipsec-vpn-troubleshooting-playbook) | Work out why a site-to-site tunnel is down · [▶ try it](https://anujxkumar.github.io/azure.html) |
 
 ### 🔐 Protect the network with firewalls
 
